@@ -1,0 +1,152 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+     x:Class="HabitTracker.MAUI.Pages.Auth.LoginPage"
+    BackgroundColor="#0F1115">
+
+	<Grid>
+		<Grid.RowDefinitions>
+			<RowDefinition Height="*" />
+			<RowDefinition Height="Auto" />
+			<RowDefinition Height="*" />
+		</Grid.RowDefinitions>
+
+		<Grid.ColumnDefinitions>
+			<ColumnDefinition Width="*" />
+			<ColumnDefinition Width="Auto" />
+			<ColumnDefinition Width="*" />
+		</Grid.ColumnDefinitions>
+
+		<!-- LOGIN CARD -->
+		<Frame
+            Grid.Row="1"
+            Grid.Column="1"
+            WidthRequest="340"
+            Padding="24"
+            CornerRadius="20"
+            BackgroundColor="#161A22"
+            HasShadow="False">
+
+			<VerticalStackLayout Spacing="18">
+
+				<!-- Title -->
+				<Label
+                    Text="Habit Tracker"
+                    FontSize="26"
+                    FontAttributes="Bold"
+                    HorizontalOptions="Center"
+                    TextColor="White" />
+
+				<Label
+                    Text="Login to continue"
+                    FontSize="13"
+                    HorizontalOptions="Center"
+                    TextColor="#9AA0A6" />
+
+				<!-- Email -->
+				<VerticalStackLayout Spacing="6">
+					<Label Text="Email" FontSize="12" TextColor="#C7C9CC"/>
+
+					<Frame Padding="12" CornerRadius="12" BackgroundColor="#22262F">
+						<Entry
+                            x:Name="EmailEntry"
+                            Placeholder="Enter your email"
+                            Keyboard="Email"
+                            TextColor="White"
+                            PlaceholderColor="#7A7F87"
+                            BackgroundColor="Transparent"
+                            HeightRequest="48"/>
+					</Frame>
+				</VerticalStackLayout>
+
+				<!-- Password -->
+				<VerticalStackLayout Spacing="6">
+					<Label Text="Password" FontSize="12" TextColor="#C7C9CC"/>
+
+					<Frame Padding="12" CornerRadius="12" BackgroundColor="#22262F">
+						<Grid ColumnDefinitions="*,Auto">
+
+							<Entry
+                                x:Name="PasswordEntry"
+                                Placeholder="Enter your password"
+                                IsPassword="True"
+                                TextColor="White"
+                                PlaceholderColor="#7A7F87"
+                                BackgroundColor="Transparent"
+                                HeightRequest="48"/>
+
+							<ImageButton
+                                x:Name="EyeButton"
+                                Grid.Column="1"
+                                Source="eye.png"
+                                BackgroundColor="Transparent"
+                                WidthRequest="24"
+                                HeightRequest="24"
+                                Clicked="OnTogglePasswordVisibility"/>
+						</Grid>
+					</Frame>
+				</VerticalStackLayout>
+
+				<!-- Remember Me + Forgot -->
+				<Grid ColumnDefinitions="Auto,*">
+					<HorizontalStackLayout Spacing="6">
+						<CheckBox x:Name="RememberMeCheckBox" Color="#4CAF50"/>
+						<Label Text="Remember me" FontSize="12" TextColor="#B0B3B8"/>
+					</HorizontalStackLayout>
+
+					<Label
+                        Grid.Column="1"
+                        Text="Forgot password?"
+                        FontSize="12"
+                        TextColor="#4CAF50"
+                        HorizontalOptions="End">
+						<Label.GestureRecognizers>
+							<TapGestureRecognizer Tapped="OnForgotPasswordTapped"/>
+						</Label.GestureRecognizers>
+					</Label>
+				</Grid>
+
+				<!-- Error -->
+				<Label
+                    x:Name="ErrorLabel"
+                    IsVisible="False"
+                    FontSize="12"
+                    TextColor="#FF6B6B"
+                    HorizontalOptions="Center"/>
+
+				<!-- Login Button + Loader -->
+				<Grid>
+					<Button
+                        x:Name="LoginButton"
+                        Text="Login"
+                        HeightRequest="48"
+                        CornerRadius="14"
+                        BackgroundColor="#4CAF50"
+                        TextColor="White"
+                        FontAttributes="Bold"
+                        Clicked="OnLoginClicked"/>
+
+					<ActivityIndicator
+                        x:Name="LoginLoader"
+                        IsVisible="False"
+                        IsRunning="False"
+                        Color="White"
+                        HorizontalOptions="Center"
+                        VerticalOptions="Center"/>
+				</Grid>
+
+				<!-- Register -->
+				<HorizontalStackLayout HorizontalOptions="Center" Spacing="4">
+					<Label Text="Don’t have an account?" FontSize="12" TextColor="#9AA0A6"/>
+					<Label Text="Register" FontSize="12" TextColor="#4CAF50" FontAttributes="Bold">
+						<Label.GestureRecognizers>
+							<TapGestureRecognizer Tapped="OnRegisterTapped"/>
+						</Label.GestureRecognizers>
+					</Label>
+				</HorizontalStackLayout>
+
+			</VerticalStackLayout>
+		</Frame>
+	</Grid>
+</ContentPage>

@@ -1,0 +1,33 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36414.22
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "HabitTracker.API", "HabitTracker.API\HabitTracker.API.csproj", "{BB88225A-9B81-4694-813E-555D4274726F}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "HabitTracker.MAUI", "HabitTracker.MAUI\HabitTracker.MAUI.csproj", "{C796A0CD-EBB7-4EDD-9A77-56DDF2A25551}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{BB88225A-9B81-4694-813E-555D4274726F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{BB88225A-9B81-4694-813E-555D4274726F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{BB88225A-9B81-4694-813E-555D4274726F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{BB88225A-9B81-4694-813E-555D4274726F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C796A0CD-EBB7-4EDD-9A77-56DDF2A25551}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C796A0CD-EBB7-4EDD-9A77-56DDF2A25551}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C796A0CD-EBB7-4EDD-9A77-56DDF2A25551}.Debug|Any CPU.Deploy.0 = Debug|Any CPU
+		{C796A0CD-EBB7-4EDD-9A77-56DDF2A25551}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C796A0CD-EBB7-4EDD-9A77-56DDF2A25551}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C796A0CD-EBB7-4EDD-9A77-56DDF2A25551}.Release|Any CPU.Deploy.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {717B84B2-79E0-4BD2-87E9-1E5A21BE904F}
+	EndGlobalSection
+EndGlobal

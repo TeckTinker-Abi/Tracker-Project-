@@ -1,0 +1,123 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:ios="clr-namespace:Microsoft.Maui.Controls.PlatformConfiguration.iOSSpecific;assembly=Microsoft.Maui.Controls"
+             x:Class="HabitTracker.MAUI.Pages.Auth.RegisterPage"
+             NavigationPage.HasNavigationBar="False"
+             Shell.NavBarIsVisible="False"
+              Shell.FlyoutBehavior="Disabled"
+             ios:Page.UseSafeArea="False">
+
+    <ContentPage.Background>
+        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#1A0B2E" Offset="0.1" />
+            <GradientStop Color="#090912" Offset="1.0" />
+        </LinearGradientBrush>
+    </ContentPage.Background>
+
+    <Grid x:Name="MainContainer" Margin="0" Padding="0">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="{OnIdiom Desktop=*, Phone=0}" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <Grid Grid.Column="0" IsVisible="{OnIdiom Desktop=true, Phone=false}">
+            <Image Source="authbg.png" Aspect="AspectFill" Opacity="0.5" />
+            <VerticalStackLayout VerticalOptions="Center" Spacing="10" Padding="60">
+                <Label Text="Welcome to" FontSize="28" TextColor="White" Opacity="0.8"/>
+                <Label Text="HabitTracker" FontSize="56" FontAttributes="Bold" TextColor="White"/>
+                <Label Text="Build habits. Stay accountable.&#10;Grow every day." FontSize="22" TextColor="#B8A7E3" Margin="0,10,0,30"/>
+
+                <VerticalStackLayout Spacing="15">
+                    <HorizontalStackLayout Spacing="10">
+                        <Label Text="✔" TextColor="#3ddc68"/>
+                        <Label Text="Personal habit tracking" TextColor="#E6E6FA"/>
+                    </HorizontalStackLayout>
+                    <HorizontalStackLayout Spacing="10">
+                        <Label Text="✔" TextColor="#3ddc68"/>
+                        <Label Text="Group accountability" TextColor="#E6E6FA"/>
+                    </HorizontalStackLayout>
+                    <HorizontalStackLayout Spacing="10">
+                        <Label Text="✔" TextColor="#3ddc68"/>
+                        <Label Text="One-to-one task assignments" TextColor="#E6E6FA"/>
+                    </HorizontalStackLayout>
+                </VerticalStackLayout>
+            </VerticalStackLayout>
+        </Grid>
+
+        <ScrollView Grid.Column="1" VerticalScrollBarVisibility="Never">
+            <Grid Padding="{OnIdiom Desktop=60, Phone=20}" VerticalOptions="Center">
+
+                <Border Stroke="#7C3AED" 
+                        StrokeThickness="2" 
+                        StrokeShape="RoundRectangle 24" 
+                        BackgroundColor="#E60D0D1A" 
+                        Padding="32" 
+                        MaximumWidthRequest="500">
+                    <Border.Shadow>
+                        <Shadow Brush="#7C3AED" Offset="0,0" Radius="50" Opacity="0.6" />
+                    </Border.Shadow>
+
+                    <VerticalStackLayout Spacing="18">
+                        <VerticalStackLayout Spacing="4">
+                            <Label Text="Create account" FontSize="30" FontAttributes="Bold" TextColor="White"/>
+                            <Label Text="Join the community today" TextColor="#A78BFA" FontSize="14"/>
+                        </VerticalStackLayout>
+
+                        <Border Stroke="#3D2E5F" StrokeShape="RoundRectangle 12" BackgroundColor="#161625">
+                            <Entry x:Name="NameEntry" Placeholder="Your full name" PlaceholderColor="#6D5D8E" TextColor="White" HeightRequest="45"/>
+                        </Border>
+
+                        <Border Stroke="#3D2E5F" StrokeShape="RoundRectangle 12" BackgroundColor="#161625">
+                            <Entry x:Name="AgeEntry" Keyboard="Numeric" Placeholder="Age" PlaceholderColor="#6D5D8E" TextColor="White" HeightRequest="45"/>
+                        </Border>
+
+                        <Border Stroke="#3D2E5F" StrokeShape="RoundRectangle 12" BackgroundColor="#161625">
+                            <Entry x:Name="EmailEntry" Keyboard="Email" Placeholder="Email address" PlaceholderColor="#6D5D8E" TextColor="White" HeightRequest="45"/>
+                        </Border>
+
+                        <Border Stroke="#3D2E5F" StrokeShape="RoundRectangle 12" BackgroundColor="#161625">
+                            <Grid ColumnDefinitions="90, 1, *">
+                                <Picker x:Name="CountryCodePicker" Grid.Column="0" ItemDisplayBinding="{Binding Code}" TitleColor="#6D5D8E" TextColor="White" FontSize="14" HorizontalOptions="Center" VerticalOptions="Center"/>
+                                <BoxView Grid.Column="1" WidthRequest="1" BackgroundColor="#3D2E5F" Margin="0,10"/>
+                                <Entry Grid.Column="2" x:Name="PhoneEntry" Keyboard="Telephone" Placeholder="Phone number" PlaceholderColor="#6D5D8E" TextColor="White" Margin="5,0,0,0"/>
+                            </Grid>
+                        </Border>
+
+                        <Border Stroke="#3D2E5F" StrokeShape="RoundRectangle 12" BackgroundColor="#161625">
+                            <Grid ColumnDefinitions="*,45">
+                                <Entry x:Name="PasswordEntry" IsPassword="True" Placeholder="Password" PlaceholderColor="#6D5D8E" TextColor="White" TextChanged="OnPasswordChanged"/>
+                                <ImageButton x:Name="PasswordEyeButton" Grid.Column="1" Source="eye.png" Padding="12" Clicked="OnTogglePassword" VerticalOptions="Center"/>
+                            </Grid>
+                        </Border>
+
+                        <ProgressBar x:Name="PasswordStrengthBar" HeightRequest="4" ProgressColor="#3ddc68" BackgroundColor="#2D2D3D" />
+                        <Label x:Name="PasswordStrengthLabel" FontSize="11" HorizontalOptions="End" Margin="0,-10,0,0"/>
+
+                        <Border Stroke="#3D2E5F" StrokeShape="RoundRectangle 12" BackgroundColor="#161625">
+                            <Entry x:Name="ConfirmPasswordEntry" IsPassword="True" Placeholder="Confirm password" PlaceholderColor="#6D5D8E" TextColor="White" TextChanged="OnConfirmPasswordChanged"/>
+                        </Border>
+                        <Label x:Name="ConfirmPasswordStatus" FontSize="11" Margin="4,-10,0,0"/>
+
+                        <Label x:Name="ErrorLabel" TextColor="#FF4D4D" FontSize="13" IsVisible="False" HorizontalOptions="Center"/>
+                        <ActivityIndicator x:Name="RegisterLoader" IsVisible="False" Color="#3ddc68"/>
+
+                        <Button x:Name="RegisterButton" Text="CREATE ACCOUNT" FontAttributes="Bold" HeightRequest="55" CornerRadius="12" TextColor="White" BackgroundColor="#3ddc68" Clicked="OnRegisterClicked"/>
+
+                        <Label HorizontalOptions="Center" Margin="0,10">
+                            <Label.FormattedText>
+                                <FormattedString>
+                                    <Span Text="Already have an account? " TextColor="#B8A7E3"/>
+                                    <Span Text="Login" TextColor="#3ddc68" FontAttributes="Bold"/>
+                                </FormattedString>
+                            </Label.FormattedText>
+                            <Label.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnLoginTapped"/>
+                            </Label.GestureRecognizers>
+                        </Label>
+                    </VerticalStackLayout>
+                </Border>
+            </Grid>
+        </ScrollView>
+    </Grid>
+</ContentPage>

@@ -1,0 +1,97 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="HabitTracker.MAUI.Pages.Home.HomePage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:HabitTracker.MAUI.Pages.Home"
+    xmlns:models="clr-namespace:HabitTracker.MAUI.Models"
+    x:DataType="vm:HomeViewModel"
+    Padding="20">
+
+    <ScrollView>
+        <VerticalStackLayout Spacing="24">
+
+            <!-- GREETING -->
+            <VerticalStackLayout>
+                <Label Text="{Binding UserName, StringFormat='Hi {0} 👋'}"
+                       Style="{StaticResource Headline}" />
+                <Label Text="{Binding Motivation}"
+                       Style="{StaticResource SubHeadline}" />
+            </VerticalStackLayout>
+
+            <!-- ERROR STATE -->
+            <Frame IsVisible="{Binding HasError}">
+                <VerticalStackLayout Spacing="12">
+                    <Label Text="{Binding ErrorMessage}"
+                           TextColor="Red"
+                           FontAttributes="Bold"/>
+                    <Button Text="Retry"
+                            Command="{Binding RetryCommand}" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- NEWS -->
+            <Frame IsVisible="{Binding HasError, Converter={StaticResource InverseBoolConverter}}">
+                <VerticalStackLayout Spacing="12">
+
+                    <Label Text="News"
+                           FontAttributes="Bold"
+                           FontSize="16"/>
+
+                    <!-- SKELETON -->
+                    <VerticalStackLayout IsVisible="{Binding IsLoading}">
+                        <BoxView Style="{StaticResource SkeletonBlock}" WidthRequest="220"/>
+                        <BoxView Style="{StaticResource SkeletonBlock}" WidthRequest="180"/>
+                    </VerticalStackLayout>
+
+                    <!-- LIST -->
+                    <CollectionView
+                        ItemsSource="{Binding Activities}"
+                        IsVisible="{Binding IsLoading, Converter={StaticResource InverseBoolConverter}}"
+                        SelectionMode="None">
+
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate x:DataType="models:ActivityItem">
+                                <Grid Style="{StaticResource HoverRow}">
+                                    <Label Text="{Binding Title}" FontAttributes="Bold"/>
+                                </Grid>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- TASK SUMMARY -->
+            <Frame IsVisible="{Binding HasError, Converter={StaticResource InverseBoolConverter}}">
+                <VerticalStackLayout Spacing="12">
+                    <Label Text="Today’s Tasks"
+                           FontAttributes="Bold"
+                           FontSize="16"/>
+
+                    <Grid Style="{StaticResource HoverRow}">
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding OpenPersonalTasksCommand}" />
+                        </Grid.GestureRecognizers>
+                        <Label Text="Personal Tasks" />
+                    </Grid>
+
+                    <Grid Style="{StaticResource HoverRow}">
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding OpenGroupTasksCommand}" />
+                        </Grid.GestureRecognizers>
+                        <Label Text="Group Tasks" />
+                    </Grid>
+
+                    <Grid Style="{StaticResource HoverRow}">
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding OpenDirectTasksCommand}" />
+                        </Grid.GestureRecognizers>
+                        <Label Text="Direct Tasks" />
+                    </Grid>
+                </VerticalStackLayout>
+            </Frame>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

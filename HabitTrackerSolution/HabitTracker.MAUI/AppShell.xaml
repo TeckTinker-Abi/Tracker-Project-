@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="HabitTracker.MAUI.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+
+    xmlns:auth="clr-namespace:HabitTracker.MAUI.Pages.Auth"
+    xmlns:home="clr-namespace:HabitTracker.MAUI.Pages.Home"
+    xmlns:personal="clr-namespace:HabitTracker.MAUI.Pages.Personal"
+    xmlns:group="clr-namespace:HabitTracker.MAUI.Pages.Group"
+    xmlns:direct="clr-namespace:HabitTracker.MAUI.Pages.Direct"
+    xmlns:profile="clr-namespace:HabitTracker.MAUI.Pages.Profile"
+
+    FlyoutBehavior="{OnIdiom Phone=Disabled, Desktop=Flyout}">
+
+    <!-- ================================================= -->
+    <!-- AUTH FLOW (NO TAB BAR / NO FLYOUT) -->
+    <!-- ================================================= -->
+
+    <ShellContent
+        Route="login"
+        ContentTemplate="{DataTemplate auth:LoginPage}"
+        Shell.NavBarIsVisible="False"
+        Shell.FlyoutItemIsVisible="False" />
+
+    <ShellContent
+        Route="register"
+        ContentTemplate="{DataTemplate auth:RegisterPage}"
+        Shell.NavBarIsVisible="False"
+        Shell.FlyoutItemIsVisible="False" />
+
+    <!-- ================================================= -->
+    <!-- MOBILE : BOTTOM TAB BAR -->
+    <!-- ================================================= -->
+
+    <TabBar Route="main">
+
+        <ShellContent
+            Title="Home"
+            Icon="home.png"
+            ContentTemplate="{DataTemplate home:HomePage}" />
+
+        <ShellContent
+            Title="Personal"
+            Icon="personal.png"
+            ContentTemplate="{DataTemplate personal:PersonalTasksPage}" />
+
+        <ShellContent
+            Title="Group"
+            Icon="group.png"
+            ContentTemplate="{DataTemplate group:GroupTasksPage}" />
+
+        <ShellContent
+            Title="Direct"
+            Icon="direct.png"
+            ContentTemplate="{DataTemplate direct:DirectTasksPage}" />
+
+        <ShellContent
+            Title="Profile"
+            Icon="profile.png"
+            ContentTemplate="{DataTemplate profile:ProfilePage}" />
+
+    </TabBar>
+
+    <!-- ================================================= -->
+    <!-- DESKTOP : LEFT FLYOUT -->
+    <!-- ================================================= -->
+
+    <FlyoutItem Title="Home" Icon="home.png">
+        <ShellContent
+            Route="home_desktop"
+            ContentTemplate="{DataTemplate home:HomePage}" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Personal Tasks" Icon="personal.png">
+        <ShellContent
+            Route="personal_desktop"
+            ContentTemplate="{DataTemplate personal:PersonalTasksPage}" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Group Tasks" Icon="group.png">
+        <ShellContent
+            Route="group_desktop"
+            ContentTemplate="{DataTemplate group:GroupTasksPage}" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Direct Tasks" Icon="direct.png">
+        <ShellContent
+            Route="direct_desktop"
+            ContentTemplate="{DataTemplate direct:DirectTasksPage}" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Profile" Icon="profile.png">
+        <ShellContent
+            Route="profile_desktop"
+            ContentTemplate="{DataTemplate profile:ProfilePage}" />
+    </FlyoutItem>
+
+</Shell>

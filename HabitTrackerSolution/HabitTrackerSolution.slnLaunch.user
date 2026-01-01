@@ -1,0 +1,15 @@
+[
+  {
+    "Name": "New Profile",
+    "Projects": [
+      {
+        "Path": "HabitTracker.API\\HabitTracker.API.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "HabitTracker.MAUI\\HabitTracker.MAUI.csproj",
+        "Action": "Start"
+      }
+    ]
+  }
+]

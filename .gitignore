@@ -1,0 +1,9 @@
+﻿################################################################################
+# This .gitignore file was automatically created by Microsoft(R) Visual Studio.
+################################################################################
+
+/HabitTrackerSolution/.vs
+/HabitTrackerSolution/HabitTracker.API/bin/Debug/net8.0
+/HabitTrackerSolution/HabitTracker.API/obj
+/HabitTrackerSolution/HabitTracker.MAUI/bin/Debug
+/HabitTrackerSolution/HabitTracker.MAUI/obj
